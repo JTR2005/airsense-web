@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AirSense | Tu entorno, tu salud, tu futuro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="#inicio" class="brand" aria-label="Ir al inicio de AirSense">
+      <span class="brand-icon">☁︎</span>
+      <span>Air<span>Sense</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#reciclaje">Reciclaje</a>
+      <a href="#plantas">Plantas</a>
+      <a href="#perfil">Perfil</a>
+    </nav>
+    <a href="#dashboard" class="nav-cta">Ver AQI</a>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero section-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Proyecto académico</span>
+        <h1>AirSense</h1>
+        <h2>Entiende tu entorno. <span>Actúa mejor.</span></h2>
+        <p>Transformamos datos ambientales complejos en decisiones simples para tu día a día.</p>
+        <div class="hero-actions">
+          <a href="#dashboard" class="button primary">Explorar plataforma</a>
+          <a href="#solucion" class="button secondary">Conocer solución</a>
+        </div>
+        <div class="feature-strip" aria-label="Funciones principales">
+          <span>💨 Calidad del aire</span>
+          <span>♻️ Reciclaje</span>
+          <span>🌱 Plantas</span>
+          <span>🌎 Impacto</span>
+        </div>
+      </div>
+
+      <div class="phone-stage" aria-hidden="true">
+        <div class="orb orb-green"></div>
+        <div class="orb orb-blue"></div>
+        <div class="phone">
+          <div class="dynamic-island"></div>
+          <div class="phone-screen">
+            <div class="screen-top">
+              <div>
+                <strong>¡Hola! 🌿</strong>
+                <small id="phoneCity">Maipú, Santiago</small>
+              </div>
+              <span>🔔</span>
+            </div>
+            <div class="aqi-card mini">
+              <small>AIRE CALIDAD (AQI)</small>
+              <div class="gauge">
+                <div class="gauge-arc"></div>
+                <div class="needle"></div>
+                <strong id="phoneAqi">61</strong>
+                <span id="phoneStatus">REGULAR</span>
+              </div>
+            </div>
+            <div class="recommendation-list">
+              <small>RECOMENDACIONES DE HOY</small>
+              <div>💨 <span>Evita ejercicio intenso prolongado</span></div>
+              <div>🏠 <span>Ventila con precaución</span></div>
+              <div>♡ <span>Grupos sensibles atentos a síntomas</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="bird">🐦</div>
+      </div>
+    </section>
+
+    <section id="problema" class="problem-section">
+      <span class="eyebrow">El problema</span>
+      <h2>La información ambiental no siempre es clara.</h2>
+      <p>Muchas personas no entienden la calidad del aire, no saben cuándo evitar ejercicio y se confunden al reciclar correctamente.</p>
+      <div class="cards three">
+        <article class="glass-card"><span>💨</span><h3>Calidad difícil</h3><p>El AQI suele ser técnico y poco entendible.</p></article>
+        <article class="glass-card"><span>♻️</span><h3>Confusión</h3><p>Separar residuos no siempre es intuitivo.</p></article>
+        <article class="glass-card"><span>🌱</span><h3>Baja motivación</h3><p>Cuesta mantener hábitos ecológicos diarios.</p></article>
+      </div>
+    </section>
+
+    <section id="solucion" class="solution section-grid reverse">
+      <div>
+        <span class="eyebrow">La solución</span>
+        <h2>Una sola app para entender, aprender y actuar.</h2>
+        <p>AirSense centraliza información ambiental, educa de forma práctica y ayuda al usuario a tomar mejores decisiones.</p>
+        <div class="vertical-pills">
+          <span>💨 AQI en tiempo real</span>
+          <span>✅ Recomendaciones del día</span>
+          <span>♻️ Guía de reciclaje</span>
+          <span>🌿 Plantas recomendadas</span>
+        </div>
+      </div>
+      <div class="soft-panel">
+        <h3>Beneficio principal</h3>
+        <p>Decisiones rápidas, visuales y simples para cuidar la salud respiratoria y mejorar hábitos sostenibles.</p>
+      </div>
+    </section>
+
+    <section id="dashboard" class="dashboard-section">
+      <div class="section-heading">
+        <span class="eyebrow">Dashboard</span>
+        <h2>Consulta la calidad del aire.</h2>
+        <p>Escribe una ciudad y AirSense entregará un AQI, estado ambiental y recomendaciones.</p>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="dashboard-card main-aqi">
+          <div id="cityForm" class="city-form"></div>
+            
+            <label for="cityInput">Ciudad</label>
+            <div>
+              <input id="cityInput" type="text" value="Maipú" minlength="2" required />
+              <button id="cityButton" type="button">Consultar</button>
+            </div>
+          </div>
+          <div class="aqi-result">
+            <div class="aqi-legend">
+  <div class="aqi-level good">
+    <span></span>
+    <strong>Bueno</strong>
+    <small>0 - 50</small>
+  </div>
+
+  <div class="aqi-level moderate">
+    <span></span>
+    <strong>Regular</strong>
+    <small>51 - 100</small>
+  </div>
+
+  <div class="aqi-level unhealthy-sensitive">
+    <span></span>
+    <strong>Sensible</strong>
+    <small>101 - 150</small>
+  </div>
+
+  <div class="aqi-level unhealthy">
+    <span></span>
+    <strong>Malo</strong>
+    <small>151 - 200</small>
+  </div>
+
+  <div class="aqi-level very-unhealthy">
+    <span></span>
+    <strong>Muy malo</strong>
+    <small>201+</small>
+  </div>
+</div>
+            <div class="big-gauge">
+              <div class="big-gauge-arc"></div>
+              <div class="big-needle" id="bigNeedle"></div>
+              <strong id="aqiValue">61</strong>
+              <span id="aqiStatus">Regular</span>
+            </div>
+            <div class="aqi-meta">
+              <p><strong>Ciudad:</strong> <span id="resultCity">Maipú</span></p>
+              <p><strong>Contaminante:</strong> <span id="pollutant">PM2.5</span></p>
+              <p><strong>Temperatura:</strong> <span id="temperature">19°C</span></p>
+              <p><strong>Humedad:</strong> <span id="humidity">53%</span></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="dashboard-card">
+          <h3>Recomendaciones</h3>
+          <div id="recommendations" class="recommendations"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="reciclaje" class="content-section">
+      <div class="section-heading">
+        <span class="eyebrow">Reciclaje</span>
+        <h2>Aprende a separar tus residuos.</h2>
+      </div>
+      <div id="recyclingList" class="cards four"></div>
+    </section>
+
+    <section id="plantas" class="content-section">
+      <div class="section-heading">
+        <span class="eyebrow">Plantas</span>
+        <h2>Plantas recomendadas para tu entorno.</h2>
+      </div>
+      <div id="plantsList" class="cards four"></div>
+    </section>
+
+    <section id="perfil" class="profile-section">
+      <div class="section-heading">
+        <span class="eyebrow">Perfil</span>
+        <h2>Registra acciones ecológicas.</h2>
+        <p>Esta parte usa la API y guarda información en la base de datos local JSON.</p>
+      </div>
+
+      <div class="profile-grid">
+        <form id="userForm" class="dashboard-card form-card">
+          <h3>Crear usuario</h3>
+          <input id="userName" placeholder="Nombre" value="Johan" required />
+          <input id="userEmail" placeholder="Correo opcional" type="email" />
+          <input id="userCity" placeholder="Ciudad" value="Santiago" required />
+          <button type="submit">Guardar usuario</button>
+          <p id="userMessage" class="form-message"></p>
+        </form>
+
+        <form id="actionForm" class="dashboard-card form-card">
+          <h3>Nueva acción</h3>
+          <input id="actionText" placeholder="Ej: Reciclé botellas plásticas" required />
+          <select id="actionCategory">
+            <option>Reciclaje</option>
+            <option>Transporte</option>
+            <option>Plantas</option>
+            <option>Ahorro de energía</option>
+          </select>
+          <input id="actionPoints" type="number" value="15" min="1" />
+          <button type="submit">Registrar acción</button>
+          <p id="actionMessage" class="form-message"></p>
+        </form>
+
+        <article class="dashboard-card progress-card">
+          <h3>Progreso</h3>
+          <div class="progress-numbers">
+            <div><strong id="totalActions">0</strong><span>acciones</span></div>
+            <div><strong id="totalPoints">0</strong><span>puntos</span></div>
+            <div><strong id="totalCo2">0</strong><span>kg CO₂</span></div>
+          </div>
+          <ul id="actionsList" class="actions-list"></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>Desarrolladores:</strong> Johan Torre · Nahum Celis · Jose Morales · Francisco Ferrufino</p>
+    <p>AirSense — Tu entorno. Tu salud. Tu futuro.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
